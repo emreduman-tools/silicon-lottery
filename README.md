@@ -41,7 +41,7 @@ It is **read-only**: it only reads sensor values and runs a normal single-core l
  5         [#....]   1.355 V    +44 mV
 ```
 
-- Cores are listed best to weakest. `[#####]` is the best and `[#....]` the weakest **among the cores of your own processor**. The ratings do not compare you with other CPUs.
+- Cores are listed best to weakest. `[#####]` is the best and `[#....]` the weakest **among the cores of your own processor**. The core ratings do not compare you with other CPUs. If you share your result, the tool also shows a community percentile (how your chip compares with other chips of the same model and the same Curve Optimizer setting) once at least 10 different chips are in your group; until then it tells you how many chips your group has so far.
 - *Reliability* says how much to trust the order. LOW means the differences are close to the noise.
 - If the tool warns that the system was not idle at the start, close background programs and run it again.
 
@@ -90,7 +90,7 @@ python -m pip install pyinstaller
 build_exe.bat
 ```
 
-`build_exe.bat` creates `dist\SiliconLottery.exe` and prints its SHA-256. Official beta release hash: `0531ba8f0ee0ccec1eaf4d35ba23050c1338fa87e5890eec65cf023cf54f262d`
+`build_exe.bat` creates `dist\SiliconLottery.exe` and prints its SHA-256. Official beta release hash: `acdcca7ae6dc9b8acd656c1ba6f94531d7fc99e5f2ba06d287bb71190de12116`
 
 The measurement logic is in `ryzen_cekirdek_deney.py` (it can be used on its own); `silikon_piyango.py` is the friendly wrapper (languages, result screen, upload).
 

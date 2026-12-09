@@ -41,7 +41,7 @@ Araç **yalnızca okur**: sensör değerlerini okur ve her çekirdekte birkaç s
  5         [#....]   1.355 V    +44 mV
 ```
 
-- Çekirdekler en iyiden en zayıfa sıralanır. `[#####]` en iyi, `[#....]` en zayıftır, ama **yalnızca kendi işlemcinizin çekirdekleri arasında**. Puanlar sizi başka işlemcilerle kıyaslamaz.
+- Çekirdekler en iyiden en zayıfa sıralanır. `[#####]` en iyi, `[#....]` en zayıftır, ama **yalnızca kendi işlemcinizin çekirdekleri arasında**. Çekirdek puanları sizi başka işlemcilerle kıyaslamaz. Sonucunuzu paylaşırsanız, aynı modelde ve aynı Curve Optimizer ayarındaki en az 10 farklı çip toplandığında topluluk yüzdeliğiniz de gösterilir (çipinizin aynı gruptaki diğer çiplere göre durumu); o zamana kadar grubunuzda şu an kaç çip olduğunu söyler.
 - *Güvenilirlik*, sıralamaya ne kadar güveneceğinizi söyler. DÜŞÜK, farkların gürültüye yakın olduğu anlamına gelir.
 - Araç ölçüm başında sistemin boşta olmadığını söylerse arka plandaki programları kapatıp yeniden deneyin.
 
@@ -90,7 +90,7 @@ python -m pip install pyinstaller
 build_exe.bat
 ```
 
-`build_exe.bat`, `dist\SiliconLottery.exe` dosyasını oluşturur ve SHA-256 değerini yazar. Resmî beta sürüm özeti: `0531ba8f0ee0ccec1eaf4d35ba23050c1338fa87e5890eec65cf023cf54f262d`
+`build_exe.bat`, `dist\SiliconLottery.exe` dosyasını oluşturur ve SHA-256 değerini yazar. Resmî beta sürüm özeti: `acdcca7ae6dc9b8acd656c1ba6f94531d7fc99e5f2ba06d287bb71190de12116`
 
 Ölçüm mantığı `ryzen_cekirdek_deney.py` içindedir (tek başına da kullanılabilir); `silikon_piyango.py` ise kullanıcı dostu kabuktur (diller, sonuç ekranı, gönderim).
 

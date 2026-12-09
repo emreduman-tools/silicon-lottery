@@ -37,7 +37,7 @@ from datetime import datetime, timedelta
 import ryzen_cekirdek_deney as core
 import ryzen_hwinfo_sm_deney as hw
 
-PROGRAM_SURUMU = "0.3"
+PROGRAM_SURUMU = "0.4"
 UPLOAD_URL = ""   # bos birakilirsa upload_url.txt dosyasina bakilir; o da yoksa yukleme kapali
 ILETISIM = ""     # veri silme talepleri icin iletisim (e-posta/Discord). Bos degilse rıza ekraninda gosterilir
 AMD_SDK_SAYFASI = "https://docs.amd.com/v/u/en-US/71923_AMD_RyzenMaster_Monitoring_SDK_3.1.1.5478"
@@ -141,6 +141,8 @@ M = {
         "c_prompt": "Gonderilsin mi? (E/H): ",
         "c_sending": "Gonderiliyor...",
         "c_sent": "Gonderildi. Gonderim kodunuz: {id}",
+        "c_pct": "Topluluk yuzdeligi: {g} grubundaki {n} cipin %{p}'inden daha dusuk voltajla calisiyorsunuz.",
+        "c_pct_wait": "Grubunuzda su an {n} cip var; yuzdelik {e} farkli cip olunca gosterilir.",
         "c_fail": "Hicbir aliciya gonderilemedi (internet ya da erisim engeli olabilir).",
         "c_not_sent": "Gonderilmedi.",
         "c_manual": "Isterseniz su dosyayi bize kendiniz yollayin: {p}",
@@ -241,6 +243,8 @@ M = {
         "c_prompt": "Send it? (Y/N): ",
         "c_sending": "Sending...",
         "c_sent": "Sent. Your submission ID: {id}",
+        "c_pct": "Community percentile: your chip runs at lower voltage than {p}% of the {n} chips in {g}.",
+        "c_pct_wait": "Your group has {n} chips so far; the percentile appears once there are {e} different chips.",
         "c_fail": "Could not send to any recipient (no internet or access is blocked).",
         "c_not_sent": "Not sent.",
         "c_manual": "If you like, send this file to us yourself: {p}",
@@ -692,6 +696,31 @@ def yukle_discord(adres, yuk, ozet_metni):
         return False, "conn", e
 
 
+SON_YUZDELIK = None   # son basarili gonderimde alicinin dondurdugu {n, esik, yuzde, grup}; yoksa None
+
+
+def _yuzdelik_oku(cevap):
+    """Alici yanitindaki 'yuzdelik' bolumunu SON_YUZDELIK'e koyar (yoksa/bozuksa None). Gonderimin basarisini etkilemez."""
+    global SON_YUZDELIK
+    SON_YUZDELIK = None
+    try:
+        y = json.loads(cevap).get("yuzdelik")
+        if isinstance(y, dict) and y.get("uygun") and isinstance(y.get("n"), int) and isinstance(y.get("esik"), int):
+            if y.get("yuzde") is not None and not isinstance(y.get("yuzde"), (int, float)):
+                return
+            d = y.get("dagilim")
+            if d is not None:
+                s, b = (d.get("sutun"), d.get("benim")) if isinstance(d, dict) else (None, None)
+                gecerli = (isinstance(s, list) and 1 <= len(s) <= 40 and isinstance(b, int) and 0 <= b < len(s)
+                           and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in s))
+                if not gecerli:
+                    y = dict(y)
+                    y.pop("dagilim", None)       # bozuk dagilim: yuzdelik yine gosterilir, grafik cizilmez
+            SON_YUZDELIK = y
+    except Exception:
+        SON_YUZDELIK = None
+
+
 def yukle_json(adres, yuk):
     """Google Apps Script bicimi: duz JSON govde; yanitta {"ok":true} beklenir."""
     govde = json.dumps(yuk, ensure_ascii=False, default=str).encode("utf-8")
@@ -704,6 +733,7 @@ def yukle_json(adres, yuk):
             kod = yanit.getcode()
             cevap = yanit.read(4000).decode("utf-8", "replace")
         if 200 <= kod < 300 and '"ok":true' in cevap.replace(" ", ""):
+            _yuzdelik_oku(cevap)
             return True, "ok", ""
         if 200 <= kod < 300:
             return False, "bad_reply", ""
@@ -796,6 +826,8 @@ def kurulum_id_ekle(yuk, klasor):
 
 def kaydet_ve_gonder(yuk, logs_dir, ozet_metni):
     """Sonucu yerel kaydeder; onayla gonderir; basarisizlikta Masaustune kopya birakir."""
+    global SON_YUZDELIK
+    SON_YUZDELIK = None
     damga = datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
     json_yolu = os.path.join(logs_dir, "sonuc_%s.json" % damga)
     try:
@@ -823,6 +855,12 @@ def kaydet_ve_gonder(yuk, logs_dir, ozet_metni):
             gonderildi = ok
             if ok:
                 print(t("c_sent", id=yuk.get("gonderim_id", "")))
+                y = SON_YUZDELIK
+                if y:
+                    if y.get("yuzde") is not None:
+                        print(t("c_pct", p=int(round(y["yuzde"])), n=y["n"], g=y.get("grup", "")))
+                    else:
+                        print(t("c_pct_wait", n=y["n"], e=y["esik"]))
                 if ILETISIM:
                     print(t("c_delete", id=yuk.get("gonderim_id", ""), c=ILETISIM))
             else:

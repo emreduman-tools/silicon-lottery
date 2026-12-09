@@ -89,6 +89,13 @@ G = {
         "spread_best": "Çekirdek {k} diğerlerinden belirgin biçimde ayrılıyor (iyi tarafta). Geri kalan çekirdekler birbirinden en fazla {mv} mV farklı.",
         "spread_plain": "Çekirdekler bu aralığa dağılmış durumda; tek bir çekirdek öne ya da geriye belirgin biçimde ayrılmıyor.",
         "spread_how": "Nasıl okunur: noktalar çizgi üzerinde voltaja göre dizilir, solda düşük voltaj (daha iyi), sağda yüksek voltaj (daha zayıf). Noktalar birbirine yakınsa çekirdekleriniz benzer, uzaksa aralarındaki fark büyüktür.",
+        "pct_card_t": "Topluluğa göre yüzdelik dilimin",
+        "pct_card_cap": "Aynı model ve aynı Curve Optimizer ayarındaki {n} çipin %{p}'inden daha düşük voltajla çalışıyor ({g}).",
+        "pct_card_how": "Karşılaştırma ortalama voltaj üzerinden yapılır: aynı işte daha düşük voltaj daha iyi çip demektir. Frekans ve ölçüme başladığın sıcaklık farkı için düzeltme yapılır. Bu bir overclock sınırı değildir.",
+        "pct_axis_weak": "Daha yüksek voltaj (zayıf)",
+        "pct_axis_good": "Daha düşük voltaj (iyi)",
+        "pct_you": "Sen: %{p}",
+        "pct_card_wait": "Grubunda (aynı model ve CO ayarı) şu an {n} çip var. Yüzdelik, {e} farklı çip olunca burada görünür.",
         "spread_card_n": "Karşılaştırma için henüz yeterli çip yok; bu değer yalnızca çekirdeklerinin birbirine göre durumunu gösterir. Yeterli topluluk verisi toplandığında modeline göre gerçek yüzdelik dilimin burada görünecek.",
         "spread_card_low": "Ölçüm güvenilirliği düşük olduğu için değer gösterilmiyor.",
         "pre_score_t": "Çip şans puanı (ön tahmin)",
@@ -279,6 +286,13 @@ G = {
         "spread_best": "Core {k} stands clearly apart from the others (on the good side). The remaining cores differ from each other by at most {mv} mV.",
         "spread_plain": "The cores are spread across this range; no single core stands clearly apart.",
         "spread_how": "How to read it: the dots are placed on the line by voltage, low voltage (better) on the left and high voltage (weaker) on the right. Dots close together mean similar cores, dots far apart mean a big difference.",
+        "pct_card_t": "Your percentile in the community",
+        "pct_card_cap": "Your chip runs at lower voltage than {p}% of the {n} chips with the same model and the same Curve Optimizer setting ({g}).",
+        "pct_card_how": "The comparison uses average voltage: lower voltage for the same work means a better chip. It is corrected for clock speed and for the temperature you started at. This is not an overclocking limit.",
+        "pct_axis_weak": "Higher voltage (weaker)",
+        "pct_axis_good": "Lower voltage (better)",
+        "pct_you": "You: {p}%",
+        "pct_card_wait": "Your group (same model and CO setting) has {n} chips so far. The percentile appears here once there are {e} different chips.",
         "spread_card_n": "There are not enough chips yet to compare against; this value only shows how your cores compare with each other. Once enough community data is collected, your real percentile within your model will appear here.",
         "spread_card_low": "Not shown because the measurement reliability is low.",
         "pre_score_t": "Chip luck score (preliminary)",
@@ -942,6 +956,42 @@ class AralikCizgisi(ctk.CTkFrame):
             c.create_text(x, y, text=str(k), fill="white", font=("Segoe UI", 9, "bold"))
         c.create_text(pad - self.R, eksen + self.R + 14, text=self.sol_metin, anchor="w", fill=CV_METIN2, font=("Segoe UI", 10))
         c.create_text(w - pad + self.R, eksen + self.R + 14, text=self.sag_metin, anchor="e", fill=CV_METIN2, font=("Segoe UI", 10))
+
+
+class DagilimGrafigi(ctk.CTkFrame):
+    """Topluluk dagilimi: sutun grafigi (solda zayif = yuksek voltaj, sagda iyi = dusuk voltaj), altinda renk seridi ve
+    kullanicinin sutununu gosteren ok. sutunlar: sutun basina cip sayisi, benim: kullanicinin sutun indisi."""
+
+    def __init__(self, master, sutunlar, benim, sol_metin, sag_metin, sen_metin):
+        super().__init__(master, fg_color="transparent")
+        import tkinter as tk
+        self.sutunlar, self.benim = list(sutunlar), int(benim)
+        self.sol_metin, self.sag_metin, self.sen_metin = sol_metin, sag_metin, sen_metin
+        self.cv = tk.Canvas(self, height=172, highlightthickness=0, bg=KART_KOYU)
+        self.cv.pack(fill="x")
+        self.cv.bind("<Configure>", lambda e: self._ciz())
+
+    def _ciz(self):
+        c = self.cv
+        c.delete("all")
+        w = max(c.winfo_width(), 300)
+        pad, ust, taban = 10, 10, 104
+        n = len(self.sutunlar)
+        en = (w - 2 * pad) / float(n)
+        tepe = max(max(self.sutunlar), 1)
+        for i, say in enumerate(self.sutunlar):
+            h = (say / float(tepe)) * (taban - ust)
+            x0 = pad + i * en + 1
+            if say:
+                c.create_rectangle(x0, taban - h, x0 + en - 2, taban, fill=RENK_IYI if i == self.benim else CV_CIZGI, outline="")
+        gen = w - 2 * pad
+        for bas, son, renk in ((0.0, 0.28, RENK_KOTU), (0.28, 0.5, RENK_ORTA), (0.5, 1.0, RENK_IYI)):
+            c.create_rectangle(pad + bas * gen, taban, pad + son * gen, taban + 3, fill=renk, outline="")
+        ax = pad + self.benim * en + en / 2.0
+        c.create_polygon(ax, taban + 6, ax - 6, taban + 16, ax + 6, taban + 16, fill=CV_METIN2, outline="")
+        c.create_text(ax, taban + 30, text=self.sen_metin, fill="white", font=("Segoe UI", 10, "bold"))
+        c.create_text(pad, taban + 56, text=self.sol_metin, anchor="w", fill=CV_METIN2, font=("Segoe UI", 10))
+        c.create_text(w - pad, taban + 56, text=self.sag_metin, anchor="e", fill=CV_METIN2, font=("Segoe UI", 10))
 
 
 def gd(dil, anahtar):
@@ -2731,6 +2781,23 @@ class Uygulama(ctk.CTk):
                           self.g("src_hw_short") if sonuc.get("olcum_kaynagi") == "hwinfo" else self.g("src_sdk_short"), None)
                 # yayilim karti: yeterli topluluk verisi yokken yalniz kendi cekirdekleri arasi fark
                 # (eski on_puan hesabi duruyor ama gosterilmiyor; gercek yuzdelik gelince yerini o alir)
+                yz = getattr(sp, "SON_YUZDELIK", None)
+                if yz:
+                    yk = self._kart(self.g("pct_card_t"))
+                    if yz.get("yuzde") is not None:
+                        ctk.CTkLabel(yk, text="%%%d" % int(round(yz["yuzde"])), font=ctk.CTkFont(size=F_RAKAM, weight="bold"),
+                                     text_color=RENK_IYI).pack(anchor="w", padx=SP_L)
+                        ctk.CTkLabel(yk, text=self.g("pct_card_cap").format(p=int(round(yz["yuzde"])), n=yz["n"], g=yz.get("grup", "")),
+                                     text_color=SOLUK, wraplength=700, justify="left", anchor="w").pack(anchor="w", padx=SP_L)
+                        dg = yz.get("dagilim")
+                        if dg:
+                            DagilimGrafigi(yk, dg["sutun"], dg["benim"], self.g("pct_axis_weak"), self.g("pct_axis_good"),
+                                           self.g("pct_you").format(p=int(round(yz["yuzde"])))).pack(fill="x", padx=SP_L, pady=(8, 2))
+                        ctk.CTkLabel(yk, text=self.g("pct_card_how"), text_color=SOLUK, wraplength=700, justify="left",
+                                     anchor="w").pack(anchor="w", padx=SP_L, pady=(4, 12))
+                    else:
+                        ctk.CTkLabel(yk, text=self.g("pct_card_wait").format(n=yz["n"], e=yz["esik"]), text_color=SOLUK,
+                                     wraplength=700, justify="left", anchor="w").pack(anchor="w", padx=SP_L, pady=(0, 12))
                 pk = self._kart(self.g("spread_card_t"))
                 yay = sonuc.get("voltaj_yayilimi_mV")
                 if g == "low" or yay is None:
@@ -2748,8 +2815,9 @@ class Uygulama(ctk.CTk):
                                  anchor="w", font=ctk.CTkFont(size=F_GOVDE, weight="bold")).pack(anchor="w", padx=SP_L, pady=(6, 2))
                     ctk.CTkLabel(pk, text=self.g("spread_how"), text_color=SOLUK, wraplength=700,
                                  justify="left", anchor="w").pack(anchor="w", padx=SP_L, pady=(2, 2))
-                    ctk.CTkLabel(pk, text=self.g("spread_card_n"), text_color=SOLUK, wraplength=700,
-                                 justify="left", anchor="w").pack(anchor="w", padx=SP_L, pady=(2, 12))
+                    if not yz:      # yuzdelik karti (deger ya da bekleme durumu) zaten gosteriliyorsa "yeterli cip yok" notu gereksiz
+                        ctk.CTkLabel(pk, text=self.g("spread_card_n"), text_color=SOLUK, wraplength=700,
+                                     justify="left", anchor="w").pack(anchor="w", padx=SP_L, pady=(2, 12))
                 # metin satirlari (en iyi / en zayif cumleleri testlerde de aranir)
                 # tek "Olcum kalitesi" notu: guvenilirlik cumlesi + (varsa) bosta uyarisi + (varsa) yeniden olcum bilgisi
                 renk = {"high": RENK_IYI, "med": RENK_ORTA, "low": RENK_KOTU}[g]
