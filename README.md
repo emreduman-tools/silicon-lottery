@@ -79,7 +79,7 @@ To have your submission deleted, send us your submission ID (shown on screen aft
 - Ryzen 1000/2000 are probably not supported by AMD's SDK.
 - Intel support is experimental (HWiNFO based) and has only been tested with synthetic data, not on real Intel hardware yet.
 - Results from a busy computer are not reliable. The tool warns you, but it cannot clean your system for you.
-- There is no "how lucky is my chip compared to others" score yet. That needs a few dozen shared results first; for now you only get the ranking of your own cores.
+- The community percentile ("how lucky is my chip compared to others") only appears if you share your result and at least 10 different chips with the same CPU model and Curve Optimizer setting have been shared. Until then you get the ranking of your own cores and the number of chips in your group so far.
 
 ## Build from source
 

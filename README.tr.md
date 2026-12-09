@@ -79,7 +79,7 @@ Gönderiminizin silinmesi için, gönderimden sonra ekranda görünen gönderim 
 - Ryzen 1000/2000, AMD'nin SDK'sı tarafından büyük olasılıkla desteklenmiyor.
 - Intel desteği deneyseldir (HWiNFO tabanlı) ve henüz gerçek Intel donanımında değil, yalnızca sentetik veriyle denendi.
 - Yüklü bir bilgisayardaki sonuç güvenilir değildir. Araç sizi uyarır ama sisteminizi sizin yerinize temizleyemez.
-- Henüz "çipim başkalarına göre ne kadar şanslı" puanı yok. Bunun için önce birkaç düzine paylaşılmış sonuç gerekir; şimdilik yalnızca kendi çekirdeklerinizin sıralamasını görürsünüz.
+- Topluluk yüzdeliği ("çipim başkalarına göre ne kadar şanslı") yalnızca sonucunuzu paylaşırsanız ve aynı işlemci modeli ile Curve Optimizer ayarında en az 10 farklı çip paylaşılmışsa görünür. O zamana kadar yalnızca kendi çekirdeklerinizin sıralamasını ve grubunuzdaki çip sayısını görürsünüz.
 
 ## Kaynaktan derleme
 
