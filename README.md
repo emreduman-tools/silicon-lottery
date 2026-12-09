@@ -1,4 +1,4 @@
-# Silicon Lottery - per-core CPU quality check
+# Silicon Lottery - per-core voltage check for AMD Ryzen CPUs (Curve Optimizer helper)
 
 *Türkçe: [README.tr.md](README.tr.md)*
 
