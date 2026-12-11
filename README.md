@@ -8,6 +8,10 @@ It is **read-only**: it only reads sensor values and runs a normal single-core l
 
 > **Beta.** Early research project, shared for testing. **AMD Ryzen is the supported path. Intel support is experimental and has not been tested on real Intel hardware yet: if you have an Intel CPU, we would especially like your result and feedback.** On Ryzen the method is reproducible on Ryzen 5 5600X, weaker on 5700X3D, first data on 7600X, and **not verified yet** against real overclocking/undervolting headroom. See [Limits](#limits).
 
+## Download
+
+**[Download SiliconLottery.exe (v0.4-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4-beta)**. On that page, scroll to *Assets* and click `SiliconLottery.exe` (about 20 MB). No installer, no account needed. Windows SmartScreen may warn because the .exe is not code-signed yet: click *More info > Run anyway*, or first compare the SHA-256 (see Troubleshooting below). The source code is published here for inspection.
+
 ## How it works
 
 1. The tool pins a short single-thread load to one core at a time (core 0, 1, 2, ... then again in reverse order).
