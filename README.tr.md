@@ -8,6 +8,10 @@ Araç **yalnızca okur**: sensör değerlerini okur ve her çekirdekte birkaç s
 
 > **Beta.** Erken aşamada bir araştırma projesi, test için paylaşılıyor. **Desteklenen yol AMD Ryzen'dir. Intel desteği deneyseldir ve henüz gerçek Intel donanımında denenmedi: Intel işlemciniz varsa sonucunuzu ve geri bildiriminizi özellikle isteriz.** Ryzen'de yöntem Ryzen 5 5600X'te tekrarlanabilir, 5700X3D'de daha zayıf, 7600X'te ilk veri geldi ve gerçek overclock/undervolt payıyla ilişkisi **henüz doğrulanmadı**. Bkz. [Sınırlar](#sınırlar).
 
+## İndirme
+
+**[SiliconLottery.exe dosyasını indir (v0.4-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4-beta)**. Açılan sayfada aşağı inip *Assets* bölümündeki `SiliconLottery.exe` dosyasına tıklayın (yaklaşık 20 MB). Kurulum ya da hesap gerekmez. Exe henüz kod imzalı olmadığı için Windows SmartScreen uyarı verebilir: *Daha fazla bilgi > Yine de çalıştır* deyin ya da önce sürüm sayfasındaki SHA-256 değerini karşılaştırın. Kaynak kod incelemeniz için burada yayımlanmıştır.
+
 ## Nasıl çalışır
 
 1. Araç, kısa bir tek iş parçacıklı yükü her seferinde tek bir çekirdeğe sabitler (çekirdek 0, 1, 2, ... sonra ters sırayla bir tur daha).
