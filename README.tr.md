@@ -10,7 +10,7 @@ Araç **yalnızca okur**: sensör değerlerini okur ve her çekirdekte birkaç s
 
 ## İndirme
 
-**[SiliconLottery.exe dosyasını indir (v0.4.1-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4.1-beta)**. Açılan sayfada aşağı inip *Assets* bölümündeki `SiliconLottery.exe` dosyasına tıklayın (yaklaşık 20 MB). Kurulum ya da hesap gerekmez. Exe henüz kod imzalı olmadığı için Windows SmartScreen uyarı verebilir: *Daha fazla bilgi > Yine de çalıştır* deyin ya da önce sürüm sayfasındaki SHA-256 değerini karşılaştırın. Kaynak kod incelemeniz için burada yayımlanmıştır.
+**[SiliconLottery.exe dosyasını indir (v0.4.2-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4.2-beta)**. Açılan sayfada aşağı inip *Assets* bölümündeki `SiliconLottery.exe` dosyasına tıklayın (yaklaşık 20 MB). Kurulum ya da hesap gerekmez. Exe henüz kod imzalı olmadığı için Windows SmartScreen uyarı verebilir: *Daha fazla bilgi > Yine de çalıştır* deyin ya da önce sürüm sayfasındaki SHA-256 değerini karşılaştırın. Kaynak kod incelemeniz için burada yayımlanmıştır.
 
 ## Nasıl çalışır
 
@@ -94,7 +94,7 @@ python -m pip install pyinstaller
 build_exe.bat
 ```
 
-`build_exe.bat`, `dist\SiliconLottery.exe` dosyasını oluşturur ve SHA-256 değerini yazar. Resmî beta sürüm özeti: `959bb16e30517a8a7b80004026acdfddbbda3ac09b66fe5b6994408d9d86d8cd`
+`build_exe.bat`, `dist\SiliconLottery.exe` dosyasını oluşturur ve SHA-256 değerini yazar. Resmî beta sürüm özeti: `7db7ad49ddeec4af1549f15949943bfbe5fe3727dbf9021e691c163e5754f017`
 
 Ölçüm mantığı `ryzen_cekirdek_deney.py` içindedir (tek başına da kullanılabilir); `silikon_piyango.py` ise kullanıcı dostu kabuktur (diller, sonuç ekranı, gönderim).
 
