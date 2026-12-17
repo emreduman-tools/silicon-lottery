@@ -4,13 +4,13 @@
 
 Every CPU is a little different. Inside one processor, some cores need less voltage than others to run at the same speed. This small Windows tool measures that, core by core, and shows you which of your cores are the best and which is the weakest.
 
-It is **read-only**: it only reads sensor values and runs a normal single-core load for a few seconds per core. It changes no BIOS, driver or Windows setting.
+It is **read-only**: it only reads sensor values and runs a normal single-core load for a few seconds per core. It changes no BIOS, drivher or Windows setting.
 
 > **Beta.** Early research project, shared for testing. **AMD Ryzen is the supported path. Intel support is experimental and has not been tested on real Intel hardware yet: if you have an Intel CPU, we would especially like your result and feedback.** On Ryzen the method is reproducible on Ryzen 5 5600X, weaker on 5700X3D, first data on 7600X, and **not verified yet** against real overclocking/undervolting headroom. See [Limits](#limits).
 
 ## Download
 
-**[Download SiliconLottery.exe (v0.4-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4-beta)**. On that page, scroll to *Assets* and click `SiliconLottery.exe` (about 20 MB). No installer, no account needed. Windows SmartScreen may warn because the .exe is not code-signed yet: click *More info > Run anyway*, or first compare the SHA-256 (see Troubleshooting below). The source code is published here for inspection.
+**[Download SiliconLottery.exe (v0.4.1-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4.1-beta)**. On that page, scroll to *Assets* and click `SiliconLottery.exe` (about 20 MB). No installer, no account needed. Windows SmartScreen may warn because the .exe is not code-signed yet: click *More info > Run anyway*, or first compare the SHA-256 (see Troubleshooting below). The source code is published here for inspection.
 
 ## How it works
 
@@ -94,7 +94,7 @@ python -m pip install pyinstaller
 build_exe.bat
 ```
 
-`build_exe.bat` creates `dist\SiliconLottery.exe` and prints its SHA-256. Official beta release hash: `acdcca7ae6dc9b8acd656c1ba6f94531d7fc99e5f2ba06d287bb71190de12116`
+`build_exe.bat` creates `dist\SiliconLottery.exe` and prints its SHA-256. Official beta release hash: `959bb16e30517a8a7b80004026acdfddbbda3ac09b66fe5b6994408d9d86d8cd`
 
 The measurement logic is in `ryzen_cekirdek_deney.py` (it can be used on its own); `silikon_piyango.py` is the friendly wrapper (languages, result screen, upload).
 
