@@ -10,7 +10,7 @@ It is **read-only**: it only reads sensor values and runs a normal single-core l
 
 ## Download
 
-**[Download SiliconLottery.exe (v0.4.1-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4.1-beta)**. On that page, scroll to *Assets* and click `SiliconLottery.exe` (about 20 MB). No installer, no account needed. Windows SmartScreen may warn because the .exe is not code-signed yet: click *More info > Run anyway*, or first compare the SHA-256 (see Troubleshooting below). The source code is published here for inspection.
+**[Download SiliconLottery.exe (v0.4.2-beta)](https://github.com/emreduman-tools/silicon-lottery/releases/tag/v0.4.2-beta)**. On that page, scroll to *Assets* and click `SiliconLottery.exe` (about 20 MB). No installer, no account needed. Windows SmartScreen may warn because the .exe is not code-signed yet: click *More info > Run anyway*, or first compare the SHA-256 (see Troubleshooting below). The source code is published here for inspection.
 
 ## How it works
 
@@ -94,7 +94,7 @@ python -m pip install pyinstaller
 build_exe.bat
 ```
 
-`build_exe.bat` creates `dist\SiliconLottery.exe` and prints its SHA-256. Official beta release hash: `959bb16e30517a8a7b80004026acdfddbbda3ac09b66fe5b6994408d9d86d8cd`
+`build_exe.bat` creates `dist\SiliconLottery.exe` and prints its SHA-256. Official beta release hash: `7db7ad49ddeec4af1549f15949943bfbe5fe3727dbf9021e691c163e5754f017`
 
 The measurement logic is in `ryzen_cekirdek_deney.py` (it can be used on its own); `silikon_piyango.py` is the friendly wrapper (languages, result screen, upload).
 
