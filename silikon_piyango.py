@@ -83,13 +83,17 @@ M = {
         "sdk_open_failed": "  Sayfa acilamadi, tarayicidan su adrese gidin: {url}",
         "sdk_enter": "Kurulum bitince Enter'a basin (vazgecmek icin q yazip Enter): ",
         "sdk_giveup": "SDK olmadan olcum yapilamaz. Kurulumdan sonra programi tekrar acin.",
-        "sdk_alt": ("Alternatif (daha az hassas): HWiNFO kurulu ise onu acin, Ayarlar > 'Paylasilan Bellek Destegi'ni isaretleyin,\n"
-                    "Sensors penceresi acik kalsin ve bu programi '--backend hwinfo' ile calistirin."),
+        "sdk_alt": ("Alternatif (daha az hassas): HWiNFO kurulu ise onu acin; Sensors penceresinin altindaki Ayarlar > 'Ana ayarlar' >\n"
+                    "'Paylasilan Bellek Destegi'ni isaretleyin, Sensors penceresi acik kalsin ve bu programi '--backend hwinfo' ile calistirin."),
         "hw_use": "AMD SDK bulunamadi; HWiNFO (Paylasilan Bellek acik) calisiyor, olcum onunla yapilacak (AMD SDK'dan daha az hassas).",
         "hw_missing": "HWiNFO'ya baglanilamadi.",
-        "hw_steps": ("  1) HWiNFO'yu yonetici olarak acin: 'Sensors-only' secip Run'a basin; Sensors penceresi acik kalsin.\n"
-                     "  2) Ana ayarlar > 'Paylasilan Bellek Destegi' kutusunu isaretleyin (ucretsiz surumde 12 saat sonra kapanir).\n"
-                     "  3) Yoklama suresini 1000 ms veya daha kucuk yapin."),
+        "hw_steps": ("  1) HWiNFO'yu yonetici olarak acin: baslangic penceresinde 'Sensors-only' kutusunu isaretleyip Run'a basin.\n"
+                     "  2) Acilan Sensors penceresinin altindaki Ayarlar (disli simgeli) dugmesine basin; 'Sensor Ayarlari' penceresi acilir.\n"
+                     "  3) Bu pencerenin altindaki 'Ana ayarlar' dugmesine basin.\n"
+                     "  4) 'Genel / Kullanici Arayuzu' sekmesinde 'Paylasilan Bellek Destegi [12 SAAT LIMITI]' kutusunu isaretleyip Tamam'a basin\n"
+                     "     (ucretsiz surumde 12 saat sonra kapanir; gerekirse yeniden isaretleyin). Sensor Ayarlari penceresinde de Tamam'a basin.\n"
+                     "  5) Sensors penceresi acik kalsin (kapatmayin; kucultebilirsiniz).\n"
+                     "  6) Yoklama suresini 1000 ms veya daha kucuk yapin (Sensor Ayarlari > Genel > Yoklama Suresi > Kuresel)."),
         "hw_enter": "Hazir olunca Enter'a basin (vazgecmek icin q yazip Enter): ",
         "hw_giveup": "HWiNFO olmadan bu yontemle olcum yapilamaz. Hazir olunca programi tekrar acin.",
         "hw_nosensor": "HWiNFO'da CPU voltaj/VID sensorleri bulunamadi; bu yontemle olcum yapilamaz.",
@@ -185,13 +189,17 @@ M = {
         "sdk_open_failed": "  The page could not be opened; please go to: {url}",
         "sdk_enter": "Press Enter when the installation is finished (type q + Enter to quit): ",
         "sdk_giveup": "The measurement is not possible without the SDK. Open this program again after installing it.",
-        "sdk_alt": ("Alternative (less precise): if HWiNFO is installed, open it, tick Settings > 'Shared Memory Support',\n"
-                    "keep the Sensors window open and run this program with '--backend hwinfo'."),
+        "sdk_alt": ("Alternative (less precise): if HWiNFO is installed, open it, press Settings (gear) at the bottom of the Sensors window > 'Main settings' >\n"
+                    "tick 'Shared Memory Support', keep the Sensors window open and run this program with '--backend hwinfo'."),
         "hw_use": "The AMD SDK was not found; HWiNFO (Shared Memory enabled) is running, so it will be used (less precise than the AMD SDK).",
         "hw_missing": "Could not connect to HWiNFO.",
-        "hw_steps": ("  1) Start HWiNFO as administrator: choose 'Sensors-only', press Run and keep the Sensors window open.\n"
-                     "  2) Main settings > tick 'Shared Memory Support' (the free version switches it off after 12 hours).\n"
-                     "  3) Set the polling period to 1000 ms or lower."),
+        "hw_steps": ("  1) Start HWiNFO as administrator: in the start window tick 'Sensors-only' and press Run.\n"
+                     "  2) Press the Settings (gear icon) button at the bottom of the Sensors window; the 'Sensor Settings' window opens.\n"
+                     "  3) Press the 'Main settings' button at the bottom of that window.\n"
+                     "  4) On the 'General / User Interface' tab tick 'Shared Memory Support [12 HOUR LIMIT]' and press OK\n"
+                     "     (the free version switches it off after 12 hours; tick it again if needed). Press OK in the Sensor Settings window too.\n"
+                     "  5) Keep the Sensors window open (do not close it; you may minimize it).\n"
+                     "  6) Set the polling period to 1000 ms or lower (Sensor Settings > General > Polling Period > Global)."),
         "hw_enter": "Press Enter when ready (type q + Enter to quit): ",
         "hw_giveup": "This method cannot measure without HWiNFO. Open this program again when it is ready.",
         "hw_nosensor": "No CPU voltage/VID sensors were found in HWiNFO; this method cannot measure.",

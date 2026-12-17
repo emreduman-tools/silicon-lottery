@@ -38,6 +38,9 @@ def baglan(modul):
         pass
 
 
+# Soru ve geri bildirim icin iletisim adresi (sol menude ve Hakkinda sayfasinda gosterilir)
+ILETISIM_EPOSTA = "silikonlottery@gmail.com"
+
 # ----------------------------------------------------------------------
 # Pencere metinleri (arayuz Unicode kullanabilir)
 # ----------------------------------------------------------------------
@@ -106,8 +109,8 @@ G = {
         "pre_scanning": "Taranıyor…",
         "pre_load_wait": "Arka plan yükü ölçülüyor (yaklaşık 3 sn)…",
         "pre_hw_ok": "HWiNFO ölçüm kaynağı olarak kullanılacaksa açık kalmalı.",
-        "pre_hw_closed": "HWiNFO bu bilgisayarda kurulu ama açık değil. Ölçüm kaynağı olarak kullanacaksanız açın, Ayarlar > 'Paylaşılan Bellek Desteği'ni işaretleyin ve Sensors penceresini açık bırakın.",
-        "pre_hw_nosm": "HWiNFO açık ama Paylaşılan Bellek verisi okunamıyor: Ayarlar > 'Paylaşılan Bellek Desteği'ni işaretleyin ve Sensors penceresini açın.",
+        "pre_hw_closed": "HWiNFO bu bilgisayarda kurulu ama açık değil. Ölçüm kaynağı olarak kullanacaksanız açın ('Sensors-only' kutusunu işaretleyip Run'a basın), Sensors penceresinin altındaki Ayarlar (dişli) düğmesine basın, açılan pencerede 'Ana ayarlar' düğmesine basın, 'Paylaşılan Bellek Desteği' kutusunu işaretleyip Tamam'a basın ve Sensors penceresini açık bırakın.",
+        "pre_hw_nosm": "HWiNFO açık ama Paylaşılan Bellek verisi okunamıyor: Sensors penceresinin altındaki Ayarlar (dişli) düğmesine basın, açılan pencerede 'Ana ayarlar' düğmesine basın, 'Paylaşılan Bellek Desteği' kutusunu işaretleyip Tamam'a basın ve Sensors penceresini açık bırakın.",
         "pre_hw_smoff": "(HWiNFO ayar dosyasında Paylaşılan Bellek Desteği kapalı görünüyor.)",
         "adv": "Gelişmiş (isteğe bağlı)",
         "adv_hide": "Gelişmiş ayarları gizle",
@@ -194,8 +197,8 @@ G = {
         "dlg_consent_title": "Sonucu göndermek ister misiniz?",
         "dlg_setup_title": "Kurulum gerekli",
         "dlg_open_page": "Sayfayı aç",
-        "alt": ("Alternatif (daha az hassas): HWiNFO kuruluysa onu açın, Ayarlar > 'Paylaşılan Bellek Desteği'ni işaretleyin, "
-                "Sensors penceresi açık kalsın; sonra bu pencerede 'Ölçüm kaynağı' olarak HWiNFO'yu seçin."),
+        "alt": ("Alternatif (daha az hassas): HWiNFO kuruluysa onu açın; Sensors penceresinin altındaki Ayarlar (dişli) > 'Ana ayarlar' > "
+                "'Paylaşılan Bellek Desteği'ni işaretleyin, Sensors penceresi açık kalsın; sonra bu pencerede 'Ölçüm kaynağı' olarak HWiNFO'yu seçin."),
         "error": "Beklenmeyen hata",
         "done": "Bitti. Sonuç dosyaları programın yanındaki 'kayitlar' klasöründe (ya da Masaüstü'nde).",
         "about_head": "Silicon Lottery hakkında",
@@ -203,8 +206,11 @@ G = {
                       "Aynı modelin farklı çipleri arasında 'silikon piyangosu'nda ne kadar şanslı olduğunuzu görmeyi amaçlar.\n\n"
                       "• Yalnızca okur; hiçbir ayarı değiştirmez, donanıma zarar vermez.\n"
                       "• Sonucu göndermek tamamen isteğe bağlıdır; adınız, seri numaranız ve bilgisayar adınız hiçbir zaman gönderilmez.\n"
-                      "• Puanlar yalnızca bu işlemcinin çekirdeklerini birbiriyle kıyaslar; gerçek overclock/undervolt payıyla ilişkisi henüz doğrulanmadı."),
+                      "• Puanlar yalnızca bu işlemcinin çekirdeklerini birbiriyle kıyaslar; gerçek overclock/undervolt payıyla ilişkisi henüz doğrulanmadı.\n\n"
+                      "Soru ve geri bildirim için: " + ILETISIM_EPOSTA),
         "about_sdk": "AMD SDK sayfasını aç",
+        "contact": "Soru ve geri bildirim:",
+        "contact_copied": "Adres kopyalandı",
         "share_switch": "Sonucu anonim paylaş",
         "share_notice": ("Ölçümü başlatarak sonucun anonim olarak paylaşılmasını kabul etmiş olursunuz: işlemci/anakart/BIOS adı, "
                          "CO ve PBO cevabınız, takma adınız, çekirdek voltajları ve bu kurulumun rastgele kimliği gönderilir. Adınız, seri numaranız, kullanıcı adınız "
@@ -303,8 +309,8 @@ G = {
         "pre_scanning": "Scanning…",
         "pre_load_wait": "Measuring background load (about 3 s)…",
         "pre_hw_ok": "HWiNFO must stay open if it will be used as the measurement source.",
-        "pre_hw_closed": "HWiNFO is installed on this computer but not running. If you want to use it as the measurement source, open it, tick Settings > 'Shared Memory Support' and keep the Sensors window open.",
-        "pre_hw_nosm": "HWiNFO is running but its Shared Memory data cannot be read: tick Settings > 'Shared Memory Support' and open the Sensors window.",
+        "pre_hw_closed": "HWiNFO is installed on this computer but not running. If you want to use it as the measurement source, open it ('Sensors-only' > Run), press the Settings (gear) button at the bottom of the Sensors window, press 'Main settings' in the window that opens, tick 'Shared Memory Support', press OK and keep the Sensors window open.",
+        "pre_hw_nosm": "HWiNFO is running but its Shared Memory data cannot be read: press the Settings (gear) button at the bottom of the Sensors window, press 'Main settings' in the window that opens, tick 'Shared Memory Support', press OK and keep the Sensors window open.",
         "pre_hw_smoff": "(HWiNFO's settings file shows Shared Memory Support is off.)",
         "adv": "Advanced (optional)",
         "adv_hide": "Hide advanced settings",
@@ -391,8 +397,8 @@ G = {
         "dlg_consent_title": "Send the result?",
         "dlg_setup_title": "Setup needed",
         "dlg_open_page": "Open page",
-        "alt": ("Alternative (less precise): if HWiNFO is installed, open it, tick Settings > 'Shared Memory Support' and keep the "
-                "Sensors window open; then pick HWiNFO as the 'Measurement source' in this window."),
+        "alt": ("Alternative (less precise): if HWiNFO is installed, open it, press Settings (gear) at the bottom of the Sensors window > 'Main settings' > tick "
+                "'Shared Memory Support' and keep the Sensors window open; then pick HWiNFO as the 'Measurement source' in this window."),
         "error": "Unexpected error",
         "done": "Done. Result files are in the 'kayitlar' folder next to the program (or on the Desktop).",
         "about_head": "About Silicon Lottery",
@@ -400,8 +406,11 @@ G = {
                       "The goal is to see how lucky your chip is in the 'silicon lottery' compared with other chips of the same model.\n\n"
                       "• Read-only: it changes no setting and cannot damage hardware.\n"
                       "• Sending the result is entirely optional; your name, serial numbers and computer name are never sent.\n"
-                      "• Ratings only compare the cores of THIS processor with each other; the link to real overclock/undervolt headroom is not verified yet."),
+                      "• Ratings only compare the cores of THIS processor with each other; the link to real overclock/undervolt headroom is not verified yet.\n\n"
+                      "Questions and feedback: " + ILETISIM_EPOSTA),
         "about_sdk": "Open the AMD SDK page",
+        "contact": "Questions & feedback:",
+        "contact_copied": "Address copied",
         "share_switch": "Share result anonymously",
         "share_notice": ("By starting the measurement you agree to the result being shared anonymously: processor/motherboard/BIOS name, "
                          "your CO and PBO answers, your nickname, the core voltages and a random ID of this installation are sent. Your name, serial numbers, user name "
@@ -1470,7 +1479,28 @@ class Uygulama(ctk.CTk):
                                         hover_color=("gray75", "gray25"), text_color=("gray10", "gray90"),
                                         command=self.ayarlar_goster)
         self.ayar_dugme.pack(side="bottom", fill="x", padx=SP_M, pady=(0, 2))
+        self._iletisim_kur()
         self._nav_guncelle()
+
+    def _iletisim_kur(self):
+        """Sol menunun altinda her zaman gorunen iletisim adresi; tiklayinca panoya kopyalar."""
+        kutu = ctk.CTkFrame(self.yan, fg_color="transparent")
+        kutu.pack(side="bottom", fill="x", padx=SP_L, pady=(0, 10))
+        ctk.CTkLabel(kutu, text=self.g("contact"), text_color=SOLUK, anchor="w",
+                     font=ctk.CTkFont(size=F_ETIKET)).pack(anchor="w")
+        adres = ctk.CTkLabel(kutu, text=ILETISIM_EPOSTA, anchor="w", cursor="hand2", wraplength=180,
+                             font=ctk.CTkFont(size=F_ETIKET, weight="bold"))
+        adres.pack(anchor="w")
+
+        def kopyala(_e=None):
+            try:
+                self.clipboard_clear()
+                self.clipboard_append(ILETISIM_EPOSTA)
+                adres.configure(text=self.g("contact_copied"))
+                self.after(1500, lambda: adres.configure(text=ILETISIM_EPOSTA))
+            except Exception:
+                pass
+        adres.bind("<Button-1>", kopyala)
 
     def _nav_tikla(self, i):
         """Sol menu: Hazirlik her zaman, Sonuc yalniz sonuc varsa; olcum surerken hicbiri."""
