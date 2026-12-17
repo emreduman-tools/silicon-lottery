@@ -1708,7 +1708,8 @@ class Uygulama(ctk.CTk):
         k = self._kart()
         ust = ctk.CTkFrame(k, fg_color="transparent")
         ust.pack(fill="x", padx=SP_L, pady=(12, 0))
-        self.sw_paylas = ctk.CTkSwitch(ust, text=self.g("share_switch"), font=ctk.CTkFont(size=F_GOVDE, weight="bold"))
+        self.sw_paylas = ctk.CTkSwitch(ust, text=self.g("share_switch"), font=ctk.CTkFont(size=F_GOVDE, weight="bold"),
+                                       command=self._paylasim_uyari_guncelle)
         if self.form.get("paylas", True):
             self.sw_paylas.select()
         self.sw_paylas.pack(side="left")
@@ -1716,8 +1717,20 @@ class Uygulama(ctk.CTk):
                       text_color=("gray10", "gray90"), command=self._paylasim_ayrintisi).pack(side="right")
         ctk.CTkLabel(k, text=self.g("share_notice"), text_color=SOLUK, wraplength=700, justify="left", anchor="w"
                      ).pack(anchor="w", padx=SP_L, pady=(6, 4))
-        ctk.CTkLabel(k, text=self.g("share_warn"), text_color=RENK_ORTA, wraplength=700, justify="left", anchor="w",
-                     font=ctk.CTkFont(size=F_ETIKET, weight="bold")).pack(anchor="w", padx=SP_L, pady=(0, 12))
+        self.lbl_paylas_uyari = ctk.CTkLabel(k, text=self.g("share_warn"), text_color=RENK_ORTA, wraplength=700,
+                                             justify="left", anchor="w",
+                                             font=ctk.CTkFont(size=F_ETIKET, weight="bold"))
+        self._paylasim_uyari_guncelle()
+
+    def _paylasim_uyari_guncelle(self):
+        # Uyarı yalnızca anahtar KAPALIYKEN görünür.
+        lbl = getattr(self, "lbl_paylas_uyari", None)
+        if lbl is None:
+            return
+        if self.sw_paylas.get():
+            lbl.pack_forget()
+        else:
+            lbl.pack(anchor="w", padx=SP_L, pady=(0, 12))
 
     def _paylasim_ayrintisi(self):
         eski = sp.DIL
